@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TOPIC}} — xOP-STORM briefing {{VERSION}}</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 2.5rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  .meta { color: #666; font-size: .85rem; }
+  .finding { border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; }
+  .badge { font-size: .75rem; padding: .1rem .5rem; border: 1px solid #111; margin-right: .5rem; }
+  .high { background: #e6f4e6; } .med { background: #fff8e0; } .low { background: #fde8e8; }
+  .lens { font-size: .8rem; color: #444; }
+  .held { background: #fde8e8; padding: .5rem 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  td, th { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; }
+</style>
+</head>
+<body>
+
+<h1>{{TOPIC}}</h1>
+<p class="meta">xOP-STORM briefing · {{VERSION}} · {{DATE}} · reader: {{READER}} · claims verified per standard/SCORECARD.md</p>
+
+<h2>60-second summary</h2>
+<p>{{SUMMARY}}</p>
+
+<h2>Key findings</h2>
+<!-- repeat per finding, reliability class: high / med / low -->
+<div class="finding">
+  <span class="badge {{RELIABILITY_CLASS}}">reliability {{RELIABILITY}}/10 · {{STAMP}}</span>
+  <strong>{{FINDING}}</strong>
+  <p>{{EVIDENCE_AND_SOURCE}}</p>
+  <p class="lens">supported by: {{SUPPORTING_LENSES}} · challenged by: {{CHALLENGING_LENSES}}</p>
+</div>
+
+<h2>The central contradiction</h2>
+<p>{{CONTRADICTION}}</p>
+
+<h2>The assumption this briefing rests on</h2>
+<p>{{ASSUMPTION}}</p>
+
+<h2>The missing sixth lens</h2>
+<p>{{MISSING_LENS}}</p>
+
+<h2>Unconfirmed (HELD)</h2>
+<div class="held">{{HELD_CLAIMS_OR_NONE}}</div>
+
+<h2>Sources</h2>
+<table>
+  <tr><th>Source</th><th>Verdict</th><th>Used for</th></tr>
+  <!-- repeat: confirmed / corrected / demoted -->
+  <tr><td>{{SOURCE}}</td><td>{{VERDICT}}</td><td>{{CLAIM}}</td></tr>
+</table>
+
+</body>
+</html>
