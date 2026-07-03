@@ -1,83 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>awaken.fyi — The Shelf</title>
+<meta name="description" content="Everything awaken.fyi in one glance — the standard, the tools, the proof.">
 <style>
-  /* Lo-Fi System tokens + the components this page uses, inlined so it renders anywhere (canonical: tools/lofi-kit/lofi-system.css) */
-  :root { --bg:#FFFFFF; --bg-soft:#F5F5F5; --bg-mid:#EBEBEB; --bg-strong:#DCDCDC;
-          --t1:#111111; --t2:#555555; --t3:#999999; --t4:#BBBBBB;
-          --line:#E0E0E0; --line2:#CCCCCC;
-          --mono: ui-monospace, "SF Mono", Menlo, monospace; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--t2); line-height: 1.5; padding-bottom: 72px; }
-  .eyebrow { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin-bottom: 14px; }
-  .h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--t1); }
-  .brand-dot { display: inline-block; width: .18em; height: .18em; background: var(--t1); border-radius: 50%; margin-left: .08em; }
-  .lede { font-size: 17px; color: var(--t2); max-width: 620px; margin-top: 16px; }
-  .wf-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--t1); color: var(--bg); font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-  .wf-banner button { background: none; border: 1px solid var(--bg); color: var(--bg); font-family: var(--mono); font-size: 10px; padding: 2px 10px; cursor: pointer; }
-  .page-annotation { border-top: 1px solid var(--line); background: var(--bg-soft); font-family: var(--mono); font-size: 11px; color: var(--t3); padding: 16px 0; line-height: 1.6; }
-  .page-annotation strong { color: var(--t1); }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 40px; }
-  header { padding: 64px 0 32px; border-bottom: 1px solid var(--line); }
-  .shelf-section { padding: 40px 0; border-bottom: 1px solid var(--line); }
-  .shelf-section > h2 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin-bottom: 20px; }
-  .item { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-  .item:last-child { border-bottom: none; }
-  .item-name { font-weight: 600; color: var(--t1); min-width: 160px; }
-  .item-desc { color: var(--t2); font-size: 14px; flex: 1; }
-  .item-where { font-family: var(--mono); font-size: 11px; color: var(--t3); white-space: nowrap; }
-  .live { background: var(--t1); color: var(--bg); padding: 2px 8px; }
-  .local { border: 1px dashed var(--line2); padding: 1px 7px; }
+/* awaken.fyi lofi brand tokens — matched to brand-guidelines-lofi v0.1 */
+:root{
+  --bg:#fff; --paper:#f6f6f3; --ink:#111; --muted:#555; --soft:#888;
+  --line:#d8d8d4; --line2:#bfbfba; --dark:#0b0b0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45}
+
+.wf-banner{position:sticky;top:0;background:var(--dark);color:#fff;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 20px;z-index:99;display:flex;justify-content:space-between;align-items:center}
+.wf-banner button{background:transparent;color:#fff;border:1px solid #fff;padding:3px 9px;font:11px var(--mono);cursor:pointer}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 44px}
+
+/* Cover */
+.cover{padding:76px 0 56px;border-bottom:1px solid var(--line)}
+.cover-grid{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:end}
+.kicker{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:20px}
+h1{font-size:clamp(56px,8vw,88px);letter-spacing:-.06em;line-height:.92;font-weight:600}
+.lede{font-size:21px;line-height:1.4;color:var(--muted);max-width:560px;margin-top:22px}
+.specimen{background:var(--dark);color:#fff;padding:30px}
+.specimen .label{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:14px}
+.specimen .bigline{font-size:26px;line-height:1.12;letter-spacing:-.03em;font-weight:600}
+.specimen p{font-size:14px;color:#bbb;margin-top:14px;line-height:1.5}
+
+/* Sections */
+.shelf{padding:52px 0;border-bottom:1px solid var(--line)}
+.section-id{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.shelf h2{font-size:34px;letter-spacing:-.035em;font-weight:600;margin-bottom:28px}
+
+/* Ledger rows */
+.ledger{background:var(--bg);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr 220px;gap:24px;align-items:baseline;padding:20px 26px;border-bottom:1px solid var(--line);transition:background .12s}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--paper)}
+.row b{font-size:21px;letter-spacing:-.02em}
+.row b .dot{display:inline-block;width:.16em;height:.16em;background:var(--ink);border-radius:50%;margin-left:.06em;vertical-align:baseline}
+.row p{font-size:16px;color:var(--muted);line-height:1.45}
+.row .where{font:11px var(--mono);letter-spacing:.06em;text-align:right}
+.pill{display:inline-block;padding:5px 9px}
+.pill.live{background:var(--ink);color:#fff}
+.pill.local{border:1px dashed var(--line2);color:var(--soft)}
+
+.callout{border-left:5px solid var(--ink);background:var(--bg);padding:20px 24px;font-size:19px;line-height:1.4;margin-top:22px}
+.callout b{letter-spacing:-.01em}
+
+/* Closing */
+.closing{padding:64px 0 84px}
+.closing .bigclosing{font-size:clamp(40px,6vw,68px);letter-spacing:-.055em;line-height:.95;font-weight:600;max-width:800px}
+.closing .sub{font-size:19px;color:var(--muted);margin-top:20px;max-width:560px}
+
+.footer{border-top:1px solid var(--line);padding:16px 0 40px;display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.06em;color:var(--soft)}
+
+@media(max-width:820px){
+  .wrap{padding:0 22px}
+  .cover-grid{grid-template-columns:1fr;gap:28px}
+  .row{grid-template-columns:1fr;gap:8px}
+  .row .where{text-align:left}
+}
 </style>
 </head>
 <body>
 
-<div class="wf-banner"><span>THE SHELF · everything awaken.fyi in one glance — dark pill = on GitHub, dashed = local only</span><button onclick="this.parentElement.style.display='none'">Dismiss</button></div>
+<div class="wf-banner"><span>The Shelf · one glance, everything · dark pill = live on GitHub · dashed = local only</span><button onclick="this.parentElement.remove()">Dismiss</button></div>
 
-<header>
-  <div class="wrap">
-    <div class="eyebrow">awaken.fyi · updated 2026-07-03</div>
-    <h1 class="h1">The Shelf<span class="brand-dot"></span></h1>
-    <p class="lede">Every piece, one plain sentence each, and where it lives. If it's not on this page, it's archive.</p>
+<header class="cover">
+  <div class="wrap cover-grid">
+    <div>
+      <div class="kicker">awaken.fyi · updated 2026-07-03</div>
+      <h1>Everything,<br>one shelf.</h1>
+      <p class="lede">Every piece of the system — one plain sentence each, and where it lives. If it isn't on this page, it's archive.</p>
+    </div>
+    <div class="specimen">
+      <div class="label">Shelf rule</div>
+      <div class="bigline">If a stranger can't find it in ten seconds, it isn't organized.</div>
+      <p>Plain names. One job per repo. Status next to the claim.</p>
+    </div>
   </div>
 </header>
 
-<section class="shelf-section"><div class="wrap">
-  <h2>The Standard</h2>
-  <div class="item"><span class="item-name">xop</span><span class="item-desc">A standard for how AI should behave — and when to stop.</span><span class="item-where live">github/awakenfyi/xop</span></div>
+<section class="shelf"><div class="wrap">
+  <div class="section-id">01 · The standard</div>
+  <h2>The rule format everything serves.</h2>
+  <div class="ledger">
+    <div class="row"><b>xop</b><p>A standard for how AI should behave — and when to stop.</p><span class="where"><span class="pill live">github/awakenfyi/xop</span></span></div>
+  </div>
 </div></section>
 
-<section class="shelf-section"><div class="wrap">
-  <h2>Tools you run</h2>
-  <div class="item"><span class="item-name">xop-kit</span><span class="item-desc">Catches when AI fakes "done" or just agrees with you. Zero tokens.</span><span class="item-where live">github/awakenfyi/xop-kit</span></div>
-  <div class="item"><span class="item-name">xhat</span><span class="item-desc">Scores whether your AI kept a claim you already told it to drop.</span><span class="item-where live">github/awakenfyi/xhat</span></div>
-  <div class="item"><span class="item-name">xop-storm</span><span class="item-desc">One topic in → fact-checked five-angle briefing out → marketing built only from what survived.</span><span class="item-where local">tools/xop-storm · branch feat/xop-storm</span></div>
-  <div class="item"><span class="item-name">lofi-kit</span><span class="item-desc">The greyscale design system every xOP page and report is built in. One rule: no colour.</span><span class="item-where local">tools/lofi-kit</span></div>
-  <div class="item"><span class="item-name">web-to-lofi</span><span class="item-desc">Give it any URL, get a lo-fi wireframe of that page in the system style.</span><span class="item-where local">tools/lofi-kit/SKILL.md · installed ~/.claude</span></div>
+<section class="shelf"><div class="wrap">
+  <div class="section-id">02 · Tools you run</div>
+  <h2>Install one, get one job done.</h2>
+  <div class="ledger">
+    <div class="row"><b>xop-kit</b><p>Catches when AI fakes “done” or just agrees with you. Zero tokens.</p><span class="where"><span class="pill live">github/awakenfyi/xop-kit</span></span></div>
+    <div class="row"><b>xhat</b><p>Scores whether your AI kept a claim you already told it to drop.</p><span class="where"><span class="pill live">github/awakenfyi/xhat</span></span></div>
+    <div class="row"><b>xop-storm</b><p>One topic in → fact-checked five-angle briefing out → marketing built only from what survived.</p><span class="where"><span class="pill local">tools/xop-storm · unpushed</span></span></div>
+    <div class="row"><b>lofi-kit</b><p>The greyscale design system every xOP page and report is built in. One rule: no colour.</p><span class="where"><span class="pill local">tools/lofi-kit · unpushed</span></span></div>
+    <div class="row"><b>web-to-lofi</b><p>Give it any URL, get a lo-fi wireframe of that page in the system style.</p><span class="where"><span class="pill local">installed · ~/.claude</span></span></div>
+  </div>
 </div></section>
 
-<section class="shelf-section"><div class="wrap">
-  <h2>In the Wild · proof</h2>
-  <div class="item"><span class="item-name">hold-release</span><span class="item-desc">Field study: does an always-on AI rule know when to let go? Subject: ponytail v4.8.4.</span><span class="item-where live">github/awakenfyi/xop-labs (to promote: own repo)</span></div>
+<section class="shelf"><div class="wrap">
+  <div class="section-id">03 · In the wild</div>
+  <h2>Where the work can be wrong in public.</h2>
+  <div class="ledger">
+    <div class="row"><b>hold-release</b><p>Field study: does an always-on AI rule know when to let go? Subject: ponytail v4.8.4.</p><span class="where"><span class="pill live">github/awakenfyi/xop-labs</span></span></div>
+  </div>
+  <div class="callout"><b>To promote:</b> hold-release, xop-storm, and lofi-kit each become their own repo — one job, one README, one status. That is the cleanup plan's whole point.</div>
 </div></section>
 
-<section class="shelf-section"><div class="wrap">
-  <h2>The public face</h2>
-  <div class="item"><span class="item-name">awaken-site</span><span class="item-desc">The website.</span><span class="item-where live">github/awakenfyi/awaken-site</span></div>
-  <div class="item"><span class="item-name">home-lofi</span><span class="item-desc">Homepage wireframe — the layout the lofi kit was drawn from.</span><span class="item-where local">site/wireframes/home-lofi.html</span></div>
-  <div class="item"><span class="item-name">brand book</span><span class="item-desc">Brand &amp; voice, lo-fi edition.</span><span class="item-where local">site/wireframes/brand-book-lofi.html</span></div>
+<section class="shelf"><div class="wrap">
+  <div class="section-id">04 · The public face</div>
+  <h2>What visitors actually see.</h2>
+  <div class="ledger">
+    <div class="row"><b>awaken-site</b><p>The website.</p><span class="where"><span class="pill live">github/awakenfyi/awaken-site</span></span></div>
+    <div class="row"><b>home-lofi</b><p>Homepage wireframe — the layout the lofi kit was drawn from.</p><span class="where"><span class="pill local">site/wireframes</span></span></div>
+    <div class="row"><b>brand book</b><p>Brand &amp; voice guidelines, lo-fi edition — the design language of this very page.</p><span class="where"><span class="pill local">site/wireframes</span></span></div>
+  </div>
 </div></section>
 
-<section class="shelf-section" style="border-bottom:none;"><div class="wrap">
-  <h2>Plans in motion</h2>
-  <div class="item"><span class="item-name">cleanup plan</span><span class="item-desc">Make all of this findable by common folks: six pins, plain READMEs, promote storm + hold-release.</span><span class="item-where local">REPO-CLEANUP-PLAN.md</span></div>
-  <div class="item"><span class="item-name">org audit</span><span class="item-desc">Full inventory + migration steps. Running now in a background session.</span><span class="item-where local">ORG-CLEANUP-PROPOSAL.md · pending</span></div>
+<section class="shelf" style="border-bottom:none"><div class="wrap">
+  <div class="section-id">05 · Plans in motion</div>
+  <h2>What changes next.</h2>
+  <div class="ledger">
+    <div class="row"><b>cleanup plan</b><p>Make all of this findable by common folks: six pins, plain READMEs, three promotions.</p><span class="where"><span class="pill local">REPO-CLEANUP-PLAN.md</span></span></div>
+    <div class="row"><b>org audit</b><p>Full inventory and migration steps — running now in a background session.</p><span class="where"><span class="pill local">pending</span></span></div>
+  </div>
 </div></section>
 
-<div class="page-annotation"><div class="wrap"><strong>SHELF.html · repo root</strong> — this page is the local mirror of what the GitHub org profile README becomes after cleanup. When they disagree, this one is truth.</div></div>
+<section class="closing"><div class="wrap">
+  <div class="kicker">The posture</div>
+  <div class="bigclosing">One job per repo. Status next to the claim.</div>
+  <p class="sub">This page is the local mirror of what the GitHub org profile becomes after cleanup. When they disagree, this one is truth.</p>
+</div></section>
+
+<div class="wrap footer"><span>awaken.fyi · the shelf</span><span>lofi system · SHELF.html · repo root</span></div>
 
 </body>
 </html>
