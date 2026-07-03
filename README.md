@@ -79,6 +79,7 @@ No install, no doc, and no launch advances a status — only evidence does. We p
 | [xop](https://github.com/awakenfyi/xop) *(this repo)* | the open standard for AI conduct | alpha |
 | [xop-kit](https://github.com/awakenfyi/xop-kit) | the reference runtime: Guards, CLI | alpha |
 | [xop-labs](https://github.com/awakenfyi/xop-labs) | domain xOPs observed in the wild | designed |
+| [xhat](https://github.com/awakenfyi/xhat) | session-depth warrant ledger: how much did the model carry past revocation? | v0.1, lexical fallback |
 
 ## Where to go
 
