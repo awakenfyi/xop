@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{DECK TITLE}} — lofi deck</title>
+<style>
+/* xop-lofi deck · brand tokens · NO motion — nav is functional, nothing animates */
+:root{--bg:#fff;--paper:#f6f6f3;--ink:#111;--muted:#555;--soft:#888;--line:#d8d8d4;--line2:#bfbfba;--dark:#0b0b0b;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden}
+.deck{height:100vh;display:grid;grid-template-columns:250px 1fr}
+.nav{border-right:1px solid var(--line);background:var(--bg);padding:22px 18px;display:flex;flex-direction:column;gap:12px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:19px}
+.meta{font:11px var(--mono);text-transform:uppercase;color:var(--soft);letter-spacing:.08em}
+.toc{overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.toc button{border:0;background:transparent;text-align:left;padding:8px 9px;font:12px var(--mono);color:var(--muted);cursor:pointer}
+.toc button.active{background:var(--ink);color:#fff}
+.toc button:hover{background:#eee;color:#111}
+.nav-foot{margin-top:auto;font:11px var(--mono);line-height:1.5;color:var(--soft)}
+.main{position:relative}
+.slide{display:none;position:absolute;inset:0;padding:54px 68px 66px;background:var(--bg)}
+.slide.active{display:grid;grid-template-rows:auto 1fr auto;gap:26px}
+.topline{display:flex;justify-content:space-between;gap:20px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:16px}
+.section-id{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.page-num{font:11px var(--mono);color:var(--soft)}
+h1{font-size:76px;letter-spacing:-.06em;line-height:.92;font-weight:600;max-width:920px}
+h2{font-size:48px;letter-spacing:-.045em;line-height:1;font-weight:600;max-width:960px}
+.subtitle{font-size:20px;line-height:1.35;color:var(--muted);max-width:740px;margin-top:14px}
+.footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font:11px var(--mono);letter-spacing:.06em;color:var(--soft)}
+.kicker{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+.lede{font-size:22px;line-height:1.4;color:var(--muted);max-width:680px;margin-top:20px}
+.cover-grid{display:grid;grid-template-columns:1fr 460px;gap:56px;align-items:center;height:100%}
+.specimen{background:var(--dark);color:#fff;padding:30px}
+.specimen .label{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.specimen .bigline{font-size:36px;line-height:1.05;letter-spacing:-.04em;font-weight:600}
+.ledger{display:grid;gap:0}
+.ledger>div{display:grid;grid-template-columns:200px 240px 1fr;gap:20px;border-bottom:1px solid var(--line);padding:14px 0;align-items:start}
+.ledger b{font-size:21px}.ledger span{font-size:17px}.ledger em{font-size:17px;line-height:1.45;color:var(--muted);font-style:normal}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.note{border:1px solid var(--line);padding:22px;background:var(--bg)}
+.note h3{font-size:22px;margin-bottom:8px;letter-spacing:-.02em}
+.note p{font-size:16px;line-height:1.45;color:var(--muted)}
+.callout{border-left:5px solid var(--ink);padding:18px 22px;background:var(--paper);font-size:20px;line-height:1.35}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.bigclosing{font-size:84px;line-height:.95;letter-spacing:-.06em;font-weight:600;margin-top:36px}
+.progress{height:3px;background:#111;position:absolute;bottom:0;left:0}
+.controls{position:absolute;right:28px;bottom:18px;display:flex;gap:8px}
+.controls button{border:1px solid var(--line2);background:#fff;padding:7px 10px;cursor:pointer}
+
+/* charts (subset of lofi-charts.css, inlined so the deck stays one file) */
+.chart{background:var(--bg);border:1px solid var(--line);padding:22px 24px}
+.chart-title{font-weight:600;font-size:16px;margin-bottom:2px}
+.chart-sub{font:11px var(--mono);letter-spacing:.06em;color:var(--soft);margin-bottom:18px}
+.cols{display:flex;align-items:flex-end;gap:10%;height:170px;border-bottom:2px solid #111;padding:0 4px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;background:#111}
+.col.s3 i{background:#999}
+.col b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:12px var(--mono)}
+.col-labels{display:flex;gap:10%;padding:8px 4px 0}
+.col-labels span{flex:1;text-align:center;font:11px var(--mono);color:var(--soft)}
+.stat{border:1px solid var(--line);padding:18px 20px}
+.stat b{display:block;font-size:42px;letter-spacing:-.04em;line-height:1}
+.stat span{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+@media(max-width:900px){body{overflow:auto}.deck{display:block;height:auto}
+.nav{position:sticky;top:0;z-index:20;max-height:40vh;overflow:auto}
+.slide{position:relative;display:none;height:auto;min-height:100vh;padding:38px 22px}.slide.active{display:grid}
+.cover-grid,.three-col,.two-col{grid-template-columns:1fr}.ledger>div{grid-template-columns:1fr}
+h1{font-size:46px}h2{font-size:34px}.bigclosing{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="deck">
+<aside class="nav">
+  <div class="brand">{{BRAND}}</div>
+  <div class="meta">{{DECK TITLE}} · v0.1</div>
+  <div class="toc">
+    <button data-goto="0">01 · Cover</button>
+    <button data-goto="1">02 · Ledger</button>
+    <button data-goto="2">03 · Three points</button>
+    <button data-goto="3">04 · The data</button>
+    <button data-goto="4">05 · Closing</button>
+  </div>
+  <div class="nav-foot">Arrow keys navigate. Duplicate a slide section to add pages; add its TOC button. No animation belongs in this file.</div>
+</aside>
+<main class="main">
+
+<section class="slide" data-slide="0">
+  <div class="topline"><div><div class="section-id">00 · Cover</div></div><div class="page-num">01 / 05</div></div>
+  <div class="cover-grid">
+    <div><div class="kicker">{{KICKER}}</div><h1>{{HEADLINE — say what it is.}}</h1><p class="lede">{{One supporting sentence a stranger understands.}}</p></div>
+    <div class="specimen"><div class="label">{{LABEL}}</div><div class="bigline">{{The one line that earns the dark card.}}</div></div>
+  </div>
+  <div class="footer"><span>{{BRAND}}</span><span>lofi deck · v0.1</span></div>
+</section>
+
+<section class="slide" data-slide="1">
+  <div class="topline"><div><div class="section-id">01 · Ledger</div><h2>{{A system in plain labels.}}</h2><p class="subtitle">{{Name / one job / one sentence.}}</p></div><div class="page-num">02 / 05</div></div>
+  <div class="ledger">
+    <div><b>{{Name}}</b><span>{{the job}}</span><em>{{What it does, one sentence.}}</em></div>
+    <div><b>{{Name}}</b><span>{{the job}}</span><em>{{What it does, one sentence.}}</em></div>
+    <div><b>{{Name}}</b><span>{{the job}}</span><em>{{What it does, one sentence.}}</em></div>
+  </div>
+  <div class="footer"><span>{{BRAND}}</span><span>lofi deck · v0.1</span></div>
+</section>
+
+<section class="slide" data-slide="2">
+  <div class="topline"><div><div class="section-id">02 · Three points</div><h2>{{Three things, no more.}}</h2></div><div class="page-num">03 / 05</div></div>
+  <div>
+    <div class="three-col">
+      <div class="note"><h3>{{Point}}</h3><p>{{Support.}}</p></div>
+      <div class="note"><h3>{{Point}}</h3><p>{{Support.}}</p></div>
+      <div class="note"><h3>{{Point}}</h3><p>{{Support.}}</p></div>
+    </div>
+    <div class="callout" style="margin-top:22px"><b>{{The takeaway:}}</b> {{one sentence.}}</div>
+  </div>
+  <div class="footer"><span>{{BRAND}}</span><span>lofi deck · v0.1</span></div>
+</section>
+
+<section class="slide" data-slide="3">
+  <div class="topline"><div><div class="section-id">03 · The data</div><h2>{{The number that matters.}}</h2><p class="subtitle">{{Heights are the data — greyscale must keep true proportions.}}</p></div><div class="page-num">04 / 05</div></div>
+  <div class="two-col">
+    <div class="chart">
+      <div class="chart-title">{{Chart title}}</div>
+      <div class="chart-sub">{{source · period}}</div>
+      <div class="cols">
+        <div class="col"><b>82</b><i style="height:82%"></i></div>
+        <div class="col"><b>64</b><i style="height:64%"></i></div>
+        <div class="col s3"><b>41</b><i style="height:41%"></i></div>
+        <div class="col s3"><b>17</b><i style="height:17%"></i></div>
+      </div>
+      <div class="col-labels"><span>{{A}}</span><span>{{B}}</span><span>{{C}}</span><span>{{D}}</span></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="stat"><b>{{17–20%}}</b><span>{{what it counts}}</span></div>
+      <div class="stat" style="background:var(--dark);border-color:var(--dark)"><b style="color:#fff">{{95%}}</b><span style="color:#888">{{the dark accent stat}}</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>{{BRAND}}</span><span>lofi deck · v0.1</span></div>
+</section>
+
+<section class="slide" data-slide="4">
+  <div class="topline"><div><div class="section-id">04 · Closing</div></div><div class="page-num">05 / 05</div></div>
+  <div><div class="kicker">{{THE POSTURE}}</div><div class="bigclosing">{{Say it once, big.}}</div></div>
+  <div class="footer"><span>{{BRAND}}</span><span>lofi deck · v0.1</span></div>
+</section>
+
+<div class="progress" id="progress"></div>
+<div class="controls"><button id="prev">←</button><button id="next">→</button></div>
+</main>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],buttons=[...document.querySelectorAll('.toc button')];let current=0;
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===current));buttons.forEach((b,j)=>b.classList.toggle('active',j===current));document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%'}
+buttons.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.goto)));
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')show(current+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(current-1)});
+show(0);
+</script>
+</body>
+</html>
