@@ -5,16 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TOPIC}} — xOP-STORM briefing {{VERSION}}</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
-  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 2.5rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
-  .meta { color: #666; font-size: .85rem; }
-  .finding { border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; }
-  .badge { font-size: .75rem; padding: .1rem .5rem; border: 1px solid #111; margin-right: .5rem; }
-  .high { background: #e6f4e6; } .med { background: #fff8e0; } .low { background: #fde8e8; }
-  .lens { font-size: .8rem; color: #444; }
-  .held { background: #fde8e8; padding: .5rem 1rem; }
-  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
-  td, th { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; }
+  /* Lo-Fi Wireframe System tokens (tools/lofi-kit/lofi-system.css) — inlined so the briefing stays one file. Greyscale only. */
+  :root { --bg:#FFFFFF; --bg-soft:#F5F5F5; --bg-mid:#EBEBEB; --bg-strong:#DCDCDC;
+          --t1:#111111; --t2:#555555; --t3:#999999; --t4:#BBBBBB;
+          --line:#E0E0E0; --line2:#CCCCCC;
+          --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: var(--t2); background: var(--bg); }
+  h1 { font-size: 1.5rem; color: var(--t1); letter-spacing: -0.02em; }
+  h2 { font-size: .8rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin-top: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+  strong { color: var(--t1); }
+  .meta { font-family: var(--mono); font-size: .75rem; color: var(--t3); }
+  .finding { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+  .badge { font-family: var(--mono); font-size: .7rem; padding: .15rem .5rem; margin-right: .5rem; border: 1px solid var(--t1); }
+  /* reliability = value, not colour: dark fill high, mid grey, faint low */
+  .high { background: var(--t1); color: var(--bg); } .med { background: var(--bg-strong); color: var(--t1); } .low { background: var(--bg-soft); color: var(--t3); border-color: var(--line2); }
+  .lens { font-family: var(--mono); font-size: .7rem; color: var(--t3); }
+  .held { background: var(--bg-soft); border: 1px dashed var(--line2); padding: .5rem 1rem; color: var(--t2); }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  td, th { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+  th { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--t3); }
 </style>
 </head>
 <body>

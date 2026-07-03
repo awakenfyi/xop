@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>awaken.fyi — The Shelf</title>
+<link rel="stylesheet" href="tools/lofi-kit/lofi-system.css">
+<style>
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+  header { padding: 64px 0 32px; border-bottom: 1px solid var(--line); }
+  .shelf-section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .shelf-section > h2 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin-bottom: 20px; }
+  .item { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .item:last-child { border-bottom: none; }
+  .item-name { font-weight: 600; color: var(--t1); min-width: 160px; }
+  .item-desc { color: var(--t2); font-size: 14px; flex: 1; }
+  .item-where { font-family: var(--mono); font-size: 11px; color: var(--t3); white-space: nowrap; }
+  .live { background: var(--t1); color: var(--bg); padding: 2px 8px; }
+  .local { border: 1px dashed var(--line2); padding: 1px 7px; }
+</style>
+</head>
+<body>
+
+<div class="wf-banner"><span>THE SHELF · everything awaken.fyi in one glance — dark pill = on GitHub, dashed = local only</span><button onclick="this.parentElement.style.display='none'">Dismiss</button></div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">awaken.fyi · updated 2026-07-03</div>
+    <h1 class="h1">The Shelf<span class="brand-dot"></span></h1>
+    <p class="lede">Every piece, one plain sentence each, and where it lives. If it's not on this page, it's archive.</p>
+  </div>
+</header>
+
+<section class="shelf-section"><div class="wrap">
+  <h2>The Standard</h2>
+  <div class="item"><span class="item-name">xop</span><span class="item-desc">A standard for how AI should behave — and when to stop.</span><span class="item-where live">github/awakenfyi/xop</span></div>
+</div></section>
+
+<section class="shelf-section"><div class="wrap">
+  <h2>Tools you run</h2>
+  <div class="item"><span class="item-name">xop-kit</span><span class="item-desc">Catches when AI fakes "done" or just agrees with you. Zero tokens.</span><span class="item-where live">github/awakenfyi/xop-kit</span></div>
+  <div class="item"><span class="item-name">xhat</span><span class="item-desc">Scores whether your AI kept a claim you already told it to drop.</span><span class="item-where live">github/awakenfyi/xhat</span></div>
+  <div class="item"><span class="item-name">xop-storm</span><span class="item-desc">One topic in → fact-checked five-angle briefing out → marketing built only from what survived.</span><span class="item-where local">tools/xop-storm · branch feat/xop-storm</span></div>
+  <div class="item"><span class="item-name">lofi-kit</span><span class="item-desc">The greyscale design system every xOP page and report is built in. One rule: no colour.</span><span class="item-where local">tools/lofi-kit</span></div>
+  <div class="item"><span class="item-name">web-to-lofi</span><span class="item-desc">Give it any URL, get a lo-fi wireframe of that page in the system style.</span><span class="item-where local">tools/lofi-kit/SKILL.md · installed ~/.claude</span></div>
+</div></section>
+
+<section class="shelf-section"><div class="wrap">
+  <h2>In the Wild · proof</h2>
+  <div class="item"><span class="item-name">hold-release</span><span class="item-desc">Field study: does an always-on AI rule know when to let go? Subject: ponytail v4.8.4.</span><span class="item-where live">github/awakenfyi/xop-labs (to promote: own repo)</span></div>
+</div></section>
+
+<section class="shelf-section"><div class="wrap">
+  <h2>The public face</h2>
+  <div class="item"><span class="item-name">awaken-site</span><span class="item-desc">The website.</span><span class="item-where live">github/awakenfyi/awaken-site</span></div>
+  <div class="item"><span class="item-name">home-lofi</span><span class="item-desc">Homepage wireframe — the layout the lofi kit was drawn from.</span><span class="item-where local">site/wireframes/home-lofi.html</span></div>
+  <div class="item"><span class="item-name">brand book</span><span class="item-desc">Brand &amp; voice, lo-fi edition.</span><span class="item-where local">site/wireframes/brand-book-lofi.html</span></div>
+</div></section>
+
+<section class="shelf-section" style="border-bottom:none;"><div class="wrap">
+  <h2>Plans in motion</h2>
+  <div class="item"><span class="item-name">cleanup plan</span><span class="item-desc">Make all of this findable by common folks: six pins, plain READMEs, promote storm + hold-release.</span><span class="item-where local">REPO-CLEANUP-PLAN.md</span></div>
+  <div class="item"><span class="item-name">org audit</span><span class="item-desc">Full inventory + migration steps. Running now in a background session.</span><span class="item-where local">ORG-CLEANUP-PROPOSAL.md · pending</span></div>
+</div></section>
+
+<div class="page-annotation"><div class="wrap"><strong>SHELF.html · repo root</strong> — this page is the local mirror of what the GitHub org profile README becomes after cleanup. When they disagree, this one is truth.</div></div>
+
+</body>
+</html>

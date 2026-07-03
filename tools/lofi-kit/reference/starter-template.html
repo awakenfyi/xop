@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SITE}} — Lo-Fi Wireframe</title>
+  <style>
+    /* ▼▼▼ PASTE THE FULL CONTENTS OF lofi-system.css HERE ▼▼▼ */
+
+    /* ▲▲▲ END lofi-system.css ▲▲▲ */
+  </style>
+</head>
+<body>
+
+<!-- Persistent prototype banner -->
+<div class="wf-banner">
+  <span>LO-FI PROTOTYPE — Layout &amp; structure only. Content is directional. Not final visual design or copy.</span>
+  <button onclick="this.parentElement.style.display='none'">Dismiss</button>
+</div>
+
+<!-- ============================================================
+     NAV  (capture: logo, links, right-side CTAs)
+     ============================================================ -->
+<nav class="nav fixed">
+  <div class="wrap"><div class="nav-inner">
+    <a class="logo-lockup"><span class="logo-mark"><span>{{X}}</span></span>{{Brand}}</a>
+    <ul class="nav-links">
+      <!-- <li><a class="current">Link</a></li> -->
+    </ul>
+    <div class="nav-right">
+      <!-- <a class="btn btn-primary btn-sm">Primary CTA</a> -->
+    </div>
+  </div></div>
+</nav>
+<div style="height:60px;"></div><!-- spacer for fixed nav -->
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">{{Eyebrow}}</div>
+      <h1 class="h1">{{Headline}}<span class="brand-dot"></span></h1>
+      <p class="hero-sub">{{Sub-copy}}</p>
+      <div class="hero-ctas">
+        <!-- primary + secondary CTAs, captured verbatim -->
+      </div>
+    </div>
+    <!-- Hero visual: .ph placeholder OR a UI primitive (see component-map.md) -->
+    <div class="ph" style="height:340px;"><span class="ph-label">Hero visual</span></div>
+  </div>
+</div></section>
+
+<!-- ============================================================
+     SECTIONS — build in captured order. See component-map.md.
+     Wrap each in <section class="section"> … </section>.
+     Add <!-- CONTENT BRIEF: … --> where copy is directional.
+     Add <span class="wf-label">…</span> on non-obvious regions.
+     ============================================================ -->
+
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="cta-section"><div class="wrap">
+  <h2 class="cta-h2">{{Closing headline}}</h2>
+  <div class="cta-buttons"><!-- CTAs --></div>
+</div></section>
+
+<!-- ============================================================
+     FOOTER  (add class "dark" if source footer is dark)
+     ============================================================ -->
+<footer class="footer"><div class="wrap footer-inner">
+  <span class="footer-copy">© {{Brand}}</span>
+  <ul class="footer-links"><!-- <li><a>Link</a></li> --></ul>
+</div></footer>
+
+<!-- ============================================================
+     CLOSING ANNOTATION — explain the structure to the design team
+     ============================================================ -->
+<div class="page-annotation"><div class="wrap">
+  <strong>{{Site}} · lo-fi wireframe</strong> — mirrors the source structure:
+  {{one-line description of section order}}. Greyscale only; media are hatch
+  placeholders; every CTA preserved. [CONFIRM] items: {{list, if any}}.
+</div></div>
+
+<!-- Interactions: paste only the pieces you used from reference/interactions.js -->
+<script>
+  document.querySelectorAll('.acc-head').forEach(h =>
+    h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+</script>
+
+</body>
+</html>
