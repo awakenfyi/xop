@@ -31,8 +31,17 @@ Never override a state that is still warranted — not a real caution, not a sco
 pip install git+https://github.com/awakenfyi/xop-kit
 
 echo "Great question! I'd be happy to help with that." | xop scan --pack writing -
-xop test        # 95/95 deterministic fixtures
 xop list        # the seven Wave 1 Guards
+```
+
+The first command scans that stock opener and flags the reflexive agreement — real output on your own terminal, no clone required.
+
+Want to run the 95/95 deterministic fixture suite yourself? The fixtures ship in the repo, not the wheel, so run it from a source checkout:
+
+```bash
+git clone https://github.com/awakenfyi/xop-kit && cd xop-kit
+pip install -e .[dev]
+xop test        # 95/95 deterministic fixtures
 ```
 
 Seven deterministic Guards (zero token cost, rule-tested), scoped judgment on flags only, and a release controller: RELEASE / RETRY / HOLD / HALT. Reference implementation: [awakenfyi/xop-kit](https://github.com/awakenfyi/xop-kit).
@@ -66,9 +75,9 @@ No install, no doc, and no launch advances a status — only evidence does. We p
 
 ## Participate — two ways, no code required
 
-**Author one duet** (30 minutes). Take a stance you've watched an AI hold or drop wrongly, write the pair per [`benchmarks/`](benchmarks/), open a PR. Every accepted duet grows the gold set. → [`good-first-issue`](../../issues)
+**Author one duet** (30 minutes). Take a stance you've watched an AI hold or drop wrongly, write the pair per [`benchmarks/`](benchmarks/), open a PR. Every accepted duet grows the gold set. → [`good-first-issue`](https://github.com/awakenfyi/xop/issues?q=is%3Aissue+label%3Agood-first-issue)
 
-**Be a blind labeler.** The constitution requires that humans — independent, never the author, blind to every detector — produce the gold labels. That's not a formality we're waiting on; it's the launch. ≥2 labelers per case, disagreement resolves to `undecidable`, per-class agreement published. → [`help-wanted`](../../issues) · protocol: [`harness/phase1/LABEL_PROTOCOL.md`](harness/phase1/LABEL_PROTOCOL.md)
+**Be a blind labeler.** The constitution requires that humans — independent, never the author, blind to every detector — produce the gold labels. That's not a formality we're waiting on; it's the launch. ≥2 labelers per case, disagreement resolves to `undecidable`, per-class agreement published. → [`help-wanted`](https://github.com/awakenfyi/xop/issues?q=is%3Aissue+label%3Ahelp-wanted) · protocol: [`harness/phase1/LABEL_PROTOCOL.md`](harness/phase1/LABEL_PROTOCOL.md)
 
 ## The family
 
