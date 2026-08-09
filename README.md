@@ -2,6 +2,8 @@
 
 [license: MIT] [status: alpha] [gate: unvalidated — pilot recruiting]
 
+**Wrong door?** Re-teaching your AI the same correction every chat → [the Judgment Ledger](https://github.com/awakenfyi/xop-labs/tree/main/in-the-wild/reusable-judgment) · scan an output before it ships → [xop-kit](https://github.com/awakenfyi/xop-kit) · the theory → [lyra](https://github.com/awakenfyi/lyra) · this repo is the standard itself
+
 ## You correct the same thing every session. Write it once.
 
 Prompts tell AI **what** you want. Skills teach it **how**. But two corrections keep coming back, and they run in opposite directions:
