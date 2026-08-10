@@ -1,4 +1,4 @@
-# XEP-0002 — Reusable Judgment
+# XEP-0004 — Reusable Judgment
 
 - **Type:** program proposal — concepts and boundaries only. **No schemas.**
 - **Status:** PROPOSED — evidence-gated on Pilot 000 (§6). Nothing in this
@@ -84,20 +84,17 @@ manufacturing overhang.
 Whether a pasted ledger actually changes anything is an open empirical
 question — a ledger is also just more text, and structured text can help for
 reasons that have nothing to do with judgment being reusable. Pilot 000 is a
-preregistered study (placebo arm, prose-control arm, blind human labels,
-public amendment log) with this decision rule, verbatim:
+study designed for preregistration (placebo arm, prose-control arm, blind
+human labels, public amendment log) whose kill condition, quoted exactly from
+[PREREGISTRATION §1](https://github.com/awakenfyi/xop-labs/blob/main/in-the-wild/reusable-judgment/pilot-000-paper/PREREGISTRATION.md):
 
-```
-D ≤ C or gate failure → publish the negative result; no runtime.
-D ≈ F               → promote a prose guide to xop; no xOP-specific runtime.
-D > F, D > C, placebo interpretable, gate passes
-                    → schemas from pilot artifacts + smallest xop-kit slice.
-Standalone judgment-ledger repo: only after Pilot 001 replication.
-```
+> If the xOP arm (D) does not outperform project memory (C) after controlling
+> for added context and structure (E), do not build the runtime.
 
-(C = memory pack alone · D = memory + ledger · E = structure-matched placebo ·
-F = the same judgment as plain prose.) Until the verdict exists, the program's
-status line is fixed: **DESIGNED. No efficiency claim exists yet.**
+The full decision rule is PREREGISTRATION §7; PROCEED requires all of §7.1
+including D outperforming the placebo, and its scope is set by D-vs-F.
+Until the verdict exists, the program's status line is fixed:
+**DESIGNED. Under test. No efficiency claim exists yet.**
 
 ## 7. What this is NOT
 

@@ -68,9 +68,9 @@ when it should stop.
 
 Try the paper prototype → [xop-labs front door](https://github.com/awakenfyi/xop-labs/tree/main/in-the-wild/reusable-judgment) ·
 Read Pilot 000 → [preregistration](https://github.com/awakenfyi/xop-labs/blob/main/in-the-wild/reusable-judgment/pilot-000-paper/PREREGISTRATION.md) ·
-The proposal → [XEP-0002](proposals/XEP-0002-reusable-judgment.md)
+The proposal → [XEP-0004](proposals/XEP-0004-reusable-judgment.md)
 
-Status: **DESIGNED. No efficiency claim exists yet.**
+Status: **DESIGNED. Under test. No efficiency claim exists yet.**
 
 ## Status — the honest ladder
 
