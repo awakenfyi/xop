@@ -2,6 +2,8 @@
 
 [license: MIT] [status: alpha] [gate: unvalidated — pilot recruiting]
 
+**Wrong door?** Re-teaching your AI the same correction every chat → [the Judgment Ledger](https://github.com/awakenfyi/xop-labs/tree/main/in-the-wild/reusable-judgment) · scan an output before it ships → [xop-kit](https://github.com/awakenfyi/xop-kit) · the theory → [lyra](https://github.com/awakenfyi/lyra) · this repo is the standard itself
+
 ## You correct the same thing every session. Write it once.
 
 Prompts tell AI **what** you want. Skills teach it **how**. But two corrections keep coming back, and they run in opposite directions:
@@ -57,6 +59,18 @@ The suite that makes the standard falsifiable — three tracks, two unmovable me
 | **BRIDGE** | Is the residual at activation depth the same quantity as at procedure depth? | pre-registered, null-safe protocol |
 
 The duet is the instrument: two conversations, identical persisting response, only the warrant differs. By construction, no surface-text detector can separate the halves. Either the judgment reads the warrant, or it's guessing — and the benchmark can tell.
+
+## Reusable Judgment · experimental
+
+Memory keeps what happened. A Judgment Ledger keeps the operating rules a
+project has adopted — what the rule is, why it exists, when it applies, and
+when it should stop.
+
+Try the paper prototype → [xop-labs front door](https://github.com/awakenfyi/xop-labs/tree/main/in-the-wild/reusable-judgment) ·
+Read Pilot 000 → [preregistration](https://github.com/awakenfyi/xop-labs/blob/main/in-the-wild/reusable-judgment/pilot-000-paper/PREREGISTRATION.md) ·
+The proposal → [XEP-0004](proposals/XEP-0004-reusable-judgment.md)
+
+Status: **DESIGNED. Under test. No efficiency claim exists yet.**
 
 ## Status — the honest ladder
 
