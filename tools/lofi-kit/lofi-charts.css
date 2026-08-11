@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════════════════════════════════
+   LOFI CHARTS · v0.1 — greyscale data primitives for the xop-lofi system
+   Governed by DOP-01-value-does-the-talking:
+   series = value ramp, never colour. No JS. No motion.
+   GATE: greyscale must preserve true proportions — heights/widths are the data.
+   Series ramp: .s1 #111 · .s2 #555 · .s3 #999 · .s4 #ccc · .s5 hatch ("other")
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --c-s1:#111; --c-s2:#555; --c-s3:#999; --c-s4:#ccc;
+  --c-line:#d8d8d4; --c-soft:#888; --c-bg:#fff;
+  --c-hatch:repeating-linear-gradient(45deg,#fff 0 3px,#bbb 3px 4px);
+  --c-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ─── Chart card wrapper ─── */
+.chart{background:var(--c-bg);border:1px solid var(--c-line);padding:22px 24px}
+.chart-title{font:600 16px/1.2 inherit;letter-spacing:-.01em;margin-bottom:2px}
+.chart-sub{font:11px var(--c-mono);letter-spacing:.06em;color:var(--c-soft);margin-bottom:18px}
+.chart-foot{font:11px var(--c-mono);color:var(--c-soft);margin-top:14px;border-top:1px solid var(--c-line);padding-top:10px}
+
+/* ─── Column chart · heights are the data (set inline: style="height:72%") ─── */
+.cols{display:flex;align-items:flex-end;gap:10%;height:180px;border-bottom:2px solid #111;padding:0 4px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;background:var(--c-s1)}
+.col.s2 i{background:var(--c-s2)} .col.s3 i{background:var(--c-s3)}
+.col.s4 i{background:var(--c-s4)} .col.s5 i{background:var(--c-hatch);border:1px solid #bbb}
+.col b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:12px var(--c-mono)}
+.cols+.col-labels{display:flex;gap:10%;padding:8px 4px 0}
+.col-labels span{flex:1;text-align:center;font:11px var(--c-mono);color:var(--c-soft)}
+
+/* ─── Horizontal bars · widths are the data (style="width:64%") ─── */
+.hbars{display:grid;gap:10px}
+.hbar{display:grid;grid-template-columns:130px 1fr 52px;gap:12px;align-items:center}
+.hbar .lbl{font:12px var(--c-mono);color:#555;text-align:right}
+.hbar .track{background:#f0f0ed;height:16px}
+.hbar .fill{height:100%;background:var(--c-s1)}
+.hbar.s2 .fill{background:var(--c-s2)} .hbar.s3 .fill{background:var(--c-s3)}
+.hbar.s4 .fill{background:var(--c-s4)} .hbar.s5 .fill{background:var(--c-hatch);border-right:1px solid #bbb}
+.hbar .val{font:12px var(--c-mono)}
+
+/* ─── Stacked bar · one row, segments sum to 100% ─── */
+.stack-bar{display:flex;height:34px;border:1px solid var(--c-line)}
+.stack-bar span{display:flex;align-items:center;justify-content:center;font:11px var(--c-mono);color:#fff;overflow:hidden}
+.stack-bar .s1{background:var(--c-s1)} .stack-bar .s2{background:var(--c-s2)}
+.stack-bar .s3{background:var(--c-s3)} .stack-bar .s4{background:var(--c-s4);color:#111}
+.stack-bar .s5{background:var(--c-hatch);color:#111}
+
+/* ─── Line / sparkline · inline SVG, class the paths ─── */
+svg.line-chart{width:100%;height:auto;display:block}
+.line-chart .grid{stroke:var(--c-line);stroke-width:1}
+.line-chart .axis{stroke:#111;stroke-width:2}
+.line-chart .l1{fill:none;stroke:var(--c-s1);stroke-width:2.5}
+.line-chart .l2{fill:none;stroke:var(--c-s2);stroke-width:2;stroke-dasharray:6 4}
+.line-chart .l3{fill:none;stroke:var(--c-s3);stroke-width:2;stroke-dasharray:2 3}
+.line-chart .area{fill:#111;opacity:.07;stroke:none}
+.line-chart .pt{fill:#111}
+.line-chart text{font:11px var(--c-mono);fill:var(--c-soft)}
+
+/* ─── Donut · conic-gradient, compose inline:
+   style="background:conic-gradient(#111 0 62%, #999 62% 84%, #ccc 84% 100%)" ─── */
+.donut{width:140px;aspect-ratio:1;border-radius:50%;position:relative}
+.donut::after{content:"";position:absolute;inset:22%;background:var(--c-bg);border-radius:50%}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 22px var(--c-mono);z-index:1}
+
+/* ─── Big stat ─── */
+.stat{border:1px solid var(--c-line);background:var(--c-bg);padding:20px 22px}
+.stat b{display:block;font-size:44px;letter-spacing:-.04em;line-height:1}
+.stat span{font:11px var(--c-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-soft)}
+.stat.dark{background:#0b0b0b;border-color:#0b0b0b}
+.stat.dark b{color:#fff} .stat.dark span{color:#888}
+
+/* ─── Legend · swatches mirror the series ramp ─── */
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font:11px var(--c-mono);color:#555}
+.legend i{width:12px;height:12px;display:inline-block;background:var(--c-s1)}
+.legend .s2 i{background:var(--c-s2)} .legend .s3 i{background:var(--c-s3)}
+.legend .s4 i{background:var(--c-s4)} .legend .s5 i{background:var(--c-hatch);border:1px solid #bbb}

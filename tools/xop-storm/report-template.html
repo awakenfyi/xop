@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TOPIC}} — xOP-STORM briefing {{VERSION}}</title>
+<style>
+/* awaken.fyi lofi brand tokens — matched to brand-guidelines-lofi v0.1. Self-contained by design. */
+:root{
+  --bg:#fff; --paper:#f6f6f3; --ink:#111; --muted:#555; --soft:#888;
+  --line:#d8d8d4; --line2:#bfbfba; --dark:#0b0b0b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:0 40px}
+
+.wf-banner{position:sticky;top:0;background:var(--dark);color:#fff;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 20px;z-index:99;display:flex;justify-content:space-between;align-items:center}
+.wf-banner button{background:transparent;color:#fff;border:1px solid #fff;padding:3px 9px;font:11px var(--mono);cursor:pointer}
+
+header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.05em;line-height:.95;font-weight:600}
+.meta{font:11px var(--mono);letter-spacing:.06em;color:var(--soft);margin-top:18px}
+
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.section-id{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+h2{font-size:28px;letter-spacing:-.03em;font-weight:600;margin-bottom:20px}
+
+/* 60-second summary — the dark specimen */
+.specimen{background:var(--dark);color:#fff;padding:36px}
+.specimen .label{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:14px}
+.specimen p{font-size:22px;line-height:1.35;letter-spacing:-.02em}
+
+/* Findings */
+.finding{background:var(--bg);border:1px solid var(--line);padding:24px 26px;margin-bottom:14px}
+.finding-head{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.badge{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
+.high{background:var(--ink);color:#fff}
+.med{background:#dcdcdc;color:var(--ink)}
+.low{border:1px dashed var(--line2);color:var(--soft)}
+.stamp{font:11px var(--mono);color:var(--soft);letter-spacing:.06em}
+.finding b{font-size:20px;letter-spacing:-.02em;display:block;margin-bottom:8px}
+.finding p{font-size:16px;color:var(--muted)}
+.lens{font:11px var(--mono);letter-spacing:.06em;color:var(--soft);margin-top:12px}
+
+.callout{border-left:5px solid var(--ink);background:var(--bg);padding:20px 24px;font-size:19px;line-height:1.4}
+
+.held{background:var(--bg);border:1px dashed var(--line2);padding:20px 24px;font-size:16px;color:var(--muted)}
+.held .label{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+
+table{border-collapse:collapse;width:100%;background:var(--bg);border:1px solid var(--line);font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:12px 16px;text-align:left}
+th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);background:var(--paper)}
+td:first-child{font-family:var(--mono);font-size:13px}
+.v-confirmed{font:11px var(--mono);background:var(--ink);color:#fff;padding:3px 7px}
+.v-corrected{font:11px var(--mono);background:#dcdcdc;padding:3px 7px}
+.v-demoted{font:11px var(--mono);border:1px dashed var(--line2);color:var(--soft);padding:3px 7px}
+
+.footer{border-top:1px solid var(--line);padding:16px 0 40px;display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.06em;color:var(--soft)}
+
+@media(max-width:700px){.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<div class="wf-banner"><span>xOP-STORM briefing · {{VERSION}} · every claim stamped, every source checked</span><button onclick="this.parentElement.remove()">Dismiss</button></div>
+
+<header><div class="wrap">
+  <div class="kicker">xOP-STORM · {{DATE}} · reader: {{READER}}</div>
+  <h1>{{TOPIC}}</h1>
+  <div class="meta">five lenses · contradiction-mapped · verified per standard/SCORECARD.md</div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="section-id">01 · 60-second summary</div>
+  <div class="specimen"><div class="label">What survived verification</div><p>{{SUMMARY}}</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-id">02 · Key findings</div>
+  <h2>Ranked by reliability.</h2>
+  <!-- repeat per finding · reliability class: high / med / low -->
+  <div class="finding">
+    <div class="finding-head"><span class="badge {{RELIABILITY_CLASS}}">reliability {{RELIABILITY}}/10</span><span class="stamp">{{STAMP}}</span></div>
+    <b>{{FINDING}}</b>
+    <p>{{EVIDENCE_AND_SOURCE}}</p>
+    <div class="lens">supported: {{SUPPORTING_LENSES}} · challenged: {{CHALLENGING_LENSES}}</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-id">03 · The central contradiction</div>
+  <div class="callout">{{CONTRADICTION}}</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-id">04 · The assumption this rests on</div>
+  <div class="callout" style="border-left-style:dashed;border-left-color:var(--line2)">{{ASSUMPTION}}</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-id">05 · The missing lens</div>
+  <h2>Who wasn't in the room.</h2>
+  <p style="font-size:18px;color:var(--muted);max-width:640px">{{MISSING_LENS}}</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-id">06 · Unconfirmed</div>
+  <div class="held"><div class="label">HELD — excluded from findings</div>{{HELD_CLAIMS_OR_NONE}}</div>
+</div></section>
+
+<section style="border-bottom:none"><div class="wrap">
+  <div class="section-id">07 · Sources</div>
+  <h2>Confirmed, corrected, demoted.</h2>
+  <table>
+    <tr><th>Source</th><th>Verdict</th><th>Used for</th></tr>
+    <!-- repeat · verdict class: v-confirmed / v-corrected / v-demoted -->
+    <tr><td>{{SOURCE}}</td><td><span class="v-confirmed">{{VERDICT}}</span></td><td>{{CLAIM}}</td></tr>
+  </table>
+</div></section>
+
+<div class="wrap footer"><span>awaken.fyi · xOP-STORM</span><span>{{VERSION}} · lofi system</span></div>
+
+</body>
+</html>

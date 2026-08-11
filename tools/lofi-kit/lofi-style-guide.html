@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lo-Fi Wireframe System — Style Guide</title>
+<link rel="stylesheet" href="lofi-system.css" />
+<style>
+  /* Style-guide-only scaffolding (not part of the system) */
+  .sg-wrap { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+  .sg-head { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .sg-kicker { font-family: var(--mono); font-size: 12px; color: var(--t3); letter-spacing: 0.06em; margin-bottom: 18px; }
+  .sg-title { font-size: clamp(36px, 5vw, 60px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.0; }
+  .sg-intro { font-size: 17px; color: var(--t2); line-height: 1.6; max-width: 620px; margin-top: 20px; }
+  .sg-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  .sg-section > h2 { font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--t3); margin-bottom: 6px; }
+  .sg-section > .sg-h { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sg-section > .sg-note { font-size: 14px; color: var(--t2); line-height: 1.65; max-width: 620px; margin-bottom: 36px; }
+  .sg-demo { border: 1px dashed var(--line2); border-radius: 6px; padding: 32px; margin-bottom: 16px; background: var(--bg); }
+  .sg-caption { font-family: var(--mono); font-size: 11px; color: var(--t4); margin-bottom: 20px; }
+  .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sg-swatch { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .sg-swatch .chip-fill { height: 72px; }
+  .sg-swatch .chip-meta { padding: 10px 12px; font-family: var(--mono); font-size: 11px; }
+  .sg-swatch .chip-meta .name { color: var(--t1); font-weight: 600; }
+  .sg-swatch .chip-meta .hex { color: var(--t3); }
+  .sg-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+
+<div class="wf-banner">
+  <span>LO-FI SYSTEM · STYLE GUIDE — reference for the web-to-lofi wireframe agent. Black &amp; white only; dark = emphasis.</span>
+  <button onclick="this.parentElement.style.display='none'">Dismiss</button>
+</div>
+
+<header class="sg-head">
+  <div class="sg-wrap">
+    <div class="sg-kicker">lofi-system.css · v1.0</div>
+    <h1 class="sg-title">Lo-Fi Wireframe<br>Style Guide</h1>
+    <p class="sg-intro">
+      One repeatable, greyscale-only framework for turning any web page into a
+      structural wireframe. Every component below is a class in
+      <code style="font-family:var(--mono);">lofi-system.css</code>. The single rule:
+      <strong style="color:var(--t1);">no colour</strong> — hierarchy comes from value, weight, size, and space.
+    </p>
+  </div>
+</header>
+
+<!-- PRINCIPLES -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>01 · Principles</h2>
+    <div class="sg-h">Six rules that keep it repeatable</div>
+    <div class="pillars-3" style="gap:24px;">
+      <div><div class="pillar-h4">No colour, ever</div><div class="pillar-body">Greyscale only. The darkest value (<code>--t1</code>) is the only accent. If something needs to "pop," make it dark, big, or bold — never coloured.</div></div>
+      <div><div class="pillar-h4">Value = hierarchy</div><div class="pillar-body">Four text values (t1→t4) and four backgrounds (bg→bg-strong). Primary text is t1, body t2, meta t3, hints t4. That's the whole ladder.</div></div>
+      <div><div class="pillar-h4">Hatch means image</div><div class="pillar-body">Any real photo, logo, or video becomes a diagonal-hatch <code>.ph</code> placeholder with a label. Never source real imagery.</div></div>
+      <div><div class="pillar-h4">Structure over copy</div><div class="pillar-body">Preserve layout, section order, and every CTA. Copy is directional — mark intent with <code>CONTENT BRIEF</code> comments, don't polish.</div></div>
+      <div><div class="pillar-h4">Annotate for the team</div><div class="pillar-body">Use <code>.wf-label</code> tags, the <code>.wf-banner</code>, and a closing <code>.page-annotation</code> so nobody mistakes the wireframe for finished design.</div></div>
+      <div><div class="pillar-h4">Real UI as greyscale</div><div class="pillar-body">Product screenshots become greyscale mock primitives — bar charts, tables, metric tiles, chat — never a flat grey box.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENS -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>02 · Tokens</h2>
+    <div class="sg-h">Colour ramp</div>
+    <p class="sg-note">The complete palette. Text values on the left, surfaces on the right. Nothing else is permitted.</p>
+
+    <div class="sg-caption">TEXT / VALUE RAMP</div>
+    <div class="sg-swatches" style="margin-bottom:28px;">
+      <div class="sg-swatch"><div class="chip-fill" style="background:#111;"></div><div class="chip-meta"><div class="name">--t1</div><div class="hex">#111111 · emphasis</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#555;"></div><div class="chip-meta"><div class="name">--t2</div><div class="hex">#555555 · body</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#999;"></div><div class="chip-meta"><div class="name">--t3</div><div class="hex">#999999 · meta</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#BBB;"></div><div class="chip-meta"><div class="name">--t4</div><div class="hex">#BBBBBB · hints</div></div></div>
+    </div>
+
+    <div class="sg-caption">SURFACES + LINES</div>
+    <div class="sg-swatches">
+      <div class="sg-swatch"><div class="chip-fill" style="background:#FFF; border-bottom:1px solid var(--line);"></div><div class="chip-meta"><div class="name">--bg</div><div class="hex">#FFFFFF</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#F5F5F5;"></div><div class="chip-meta"><div class="name">--bg-soft</div><div class="hex">#F5F5F5</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#EBEBEB;"></div><div class="chip-meta"><div class="name">--bg-mid</div><div class="hex">#EBEBEB</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#DCDCDC;"></div><div class="chip-meta"><div class="name">--bg-strong</div><div class="hex">#DCDCDC</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:#E0E0E0;"></div><div class="chip-meta"><div class="name">--line</div><div class="hex">#E0E0E0</div></div></div>
+      <div class="sg-swatch"><div class="chip-fill" style="background:var(--placeholder);"></div><div class="chip-meta"><div class="name">--placeholder</div><div class="hex">45° hatch</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>03 · Type scale</h2>
+    <div class="sg-h">Headings &amp; text</div>
+    <div class="sg-demo">
+      <div class="eyebrow">Eyebrow · .eyebrow</div>
+      <div class="h1" style="margin-bottom:16px;">H1 headline<span class="brand-dot"></span></div>
+      <div class="h2" style="margin-bottom:16px;">H2 section heading</div>
+      <div class="h3" style="margin-bottom:16px;">H3 sub-heading</div>
+      <p class="lede" style="margin-bottom:16px;">.lede — the supporting sentence under a heading. One value lighter than body, capped width.</p>
+      <p class="body-prose">.body-prose — long-form paragraph text at t2, with <strong>emphasis pulled up to t1</strong> instead of a colour. The mono family is used only for data, labels, and code.</p>
+      <div style="margin-top:20px;"><span class="big-num">7.2<sup>M</sup></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUTTONS -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>04 · Buttons &amp; CTAs</h2>
+    <div class="sg-h">Every CTA on the source becomes one of these</div>
+    <p class="sg-note">Capture the CTA text and hierarchy exactly. Primary = the page's main action; outline = secondary; ghost = tertiary/experimental.</p>
+    <div class="sg-demo sg-row">
+      <a class="btn btn-primary btn-lg">Primary · lg</a>
+      <a class="btn btn-primary">Primary</a>
+      <a class="btn btn-outline">Outline</a>
+      <a class="btn btn-ghost">Ghost</a>
+      <a class="btn btn-primary btn-sm">Primary · sm</a>
+      <a class="btn btn-outline btn-sm btn-pill">Pill · sm</a>
+    </div>
+    <div class="sg-demo sg-row" style="background:var(--t1);">
+      <a class="btn btn-on-dark">On-dark</a>
+      <a class="btn btn-primary" style="background:#fff;color:#111;border-color:#fff;">Inverted primary</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATIONS -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>05 · Annotation system</h2>
+    <div class="sg-h">How the wireframe talks to the design team</div>
+    <div class="sg-demo">
+      <div class="sg-caption">.wf-label — region tags</div>
+      <div class="sg-row" style="margin-bottom:24px;">
+        <span class="wf-label">Hero — split layout</span>
+        <span class="wf-label">Feature card · 5 col × 2 row</span>
+        <span class="wf-label">Comparison table · sample data</span>
+      </div>
+      <div class="sg-caption">.page-annotation — closes each page</div>
+      <div class="page-annotation" style="border-radius:6px;">
+        <div class="wrap" style="padding:0 20px;"><strong>Section · /path</strong> — what this section mirrors from the source, why it's ordered this way, and any <code>[CONFIRM]</code> items needing research or legal review before the copy is finalised.</div>
+      </div>
+      <p class="sg-note" style="margin:20px 0 0;">Plus a persistent <code>.wf-banner</code> pinned to the bottom of every page, and inline <code>&lt;!-- CONTENT BRIEF: ... --&gt;</code> comments in the HTML wherever copy is directional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEHOLDERS -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>06 · Media placeholders</h2>
+    <div class="sg-h">No real imagery — hatch + label</div>
+    <div class="sg-demo card-grid-2">
+      <div class="ph" style="height:180px;"><span class="ph-label">Hero image<br>16:9</span></div>
+      <div class="ph" style="height:180px;"><span class="ph-label">Product video<br>placeholder</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- UI PRIMITIVES -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>07 · UI-mockup primitives</h2>
+    <div class="sg-h">Product screenshots, rebuilt in greyscale</div>
+    <p class="sg-note">When the source shows a dashboard, chart, or app UI, rebuild it with these instead of dropping in a grey box. Structure is the point.</p>
+
+    <div class="sg-caption">Bar-chart card</div>
+    <div class="sg-demo" style="max-width:440px;">
+      <div class="ui-card">
+        <div class="ui-card-head"><span class="ui-card-title">Metric name</span><span class="ui-card-val">avg 81%</span></div>
+        <div class="bar-row"><span class="bar-label">Item A</span><div class="bar-track"><div class="bar-fill" style="width:97%;"></div></div><span class="bar-val">97%</span></div>
+        <div class="bar-row"><span class="bar-label">Item B</span><div class="bar-track"><div class="bar-fill mid" style="width:74%;"></div></div><span class="bar-val">74%</span></div>
+        <div class="bar-row"><span class="bar-label">Item C</span><div class="bar-track"><div class="bar-fill lite" style="width:71%;"></div></div><span class="bar-val">71%</span></div>
+        <div class="ui-card-foot">Sampled footnote · context</div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Metric tiles</div>
+    <div class="sg-demo">
+      <div class="metric-tiles">
+        <div class="metric-tile"><div class="metric-tile-label">Latency</div><div class="metric-tile-value">0.28s</div><div class="metric-tile-sub">▾ 2ms</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Resolution</div><div class="metric-tile-value">85.4%</div><div class="metric-tile-sub">▴ 0.3%</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Score</div><div class="metric-tile-value">98.4%</div><div class="metric-tile-sub">stable</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Rate</div><div class="metric-tile-value">100%</div><div class="metric-tile-sub">stable</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Avg turns</div><div class="metric-tile-value">4.2</div><div class="metric-tile-sub">stable</div></div>
+        <div class="metric-tile"><div class="metric-tile-label">Volume</div><div class="metric-tile-value">2.3M</div><div class="metric-tile-sub">▴ 4.1%</div></div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Row list + status pills</div>
+    <div class="sg-demo">
+      <div class="account-list">
+        <div class="account-row"><div class="account-name">Row item · label</div><div class="account-meta">meta · v4.2.1</div><span class="status-pill">Passing</span></div>
+        <div class="account-row"><div class="account-name">Row item · label</div><div class="account-meta">meta · v4.2.1</div><span class="status-pill review">2 regressions</span></div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Comparison table</div>
+    <div class="sg-demo">
+      <div class="compare-table"><table>
+        <thead><tr><th>Scenario</th><th>A</th><th>B</th><th>C</th></tr></thead>
+        <tbody>
+          <tr class="vendor-row"><td>Latency · p50</td><td>0.28s</td><td>1.4s</td><td>2.9s</td></tr>
+          <tr><td>Capability check</td><td><span class="pill-y">Yes</span></td><td><span class="pill-y">Yes</span></td><td><span class="pill-n">No</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION PATTERNS -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>08 · Section patterns</h2>
+    <div class="sg-h">Full-width blocks</div>
+
+    <div class="sg-caption">Bento stat grid</div>
+    <div class="sg-demo" style="padding:0;border:none;">
+      <div class="bento">
+        <div class="bento-card bento-feature span-5 row-2"><div><div class="eyebrow">Eyebrow</div><h3 class="h3">Feature card headline.</h3></div><div class="wf-label" style="margin-top:16px;">5 col × 2 row</div></div>
+        <div class="bento-card bento-dark span-7"><div class="big-num">$7.2M<sup>+</sup></div><div class="stat-label">Dark accent stat — emphasis via value, not colour.</div><div class="stat-company">Source · Category</div></div>
+        <div class="bento-card span-4"><div class="big-num">50<sup>%</sup></div><div class="stat-label">Standard stat card.</div></div>
+        <div class="bento-card bento-soft span-3"><div class="big-num">4.3<sup>pt</sup></div><div class="stat-label" style="color:var(--t3);">Soft-surface stat.</div></div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Dark statement strip</div>
+    <div class="sg-demo dark-strip" style="padding:36px;">
+      <h2 class="h2" style="color:var(--bg);margin-bottom:20px;">A statement that earns the black background.</h2>
+      <div class="strip-grid">
+        <div class="strip-card"><div class="strip-num">1M+</div><div class="strip-lbl">supporting metric label</div></div>
+        <div class="strip-card"><div class="strip-num">391%</div><div class="strip-lbl">supporting metric label</div></div>
+        <div class="strip-card"><div class="strip-num">23+</div><div class="strip-lbl">supporting metric label</div></div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Interlude · big-number pause</div>
+    <div class="sg-demo" style="padding:0;border:none;">
+      <div class="interlude" style="border:1px dashed var(--line2);border-radius:6px;">
+        <div class="wrap"><div class="interlude-inner"><div class="interlude-num">1M+</div><div class="interlude-label">a single number, given room to breathe between dense sections</div></div></div>
+      </div>
+    </div>
+
+    <div class="sg-caption">Accordion</div>
+    <div class="sg-demo">
+      <div class="acc-list">
+        <div class="acc-item open"><div class="acc-head" onclick="this.parentElement.classList.toggle('open')">Open item <span class="acc-toggle">−</span></div><div class="acc-body"><p>Body copy revealed on expand. Used for Benefits / Use-cases / FAQ-style stacks.</p></div></div>
+        <div class="acc-item"><div class="acc-head" onclick="this.parentElement.classList.toggle('open')">Collapsed item <span class="acc-toggle">+</span></div><div class="acc-body"><p>Hidden until clicked.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="sg-section">
+  <div class="sg-wrap">
+    <h2>09 · Running the agent</h2>
+    <div class="sg-h">Type a URL, get this style</div>
+    <p class="sg-note">The <code>web-to-lofi</code> skill packages this system. Say <em>"make a lo-fi wireframe of example.com"</em> and it renders the page in Chrome, maps every region to the components above, and outputs a single self-contained HTML file.</p>
+    <div class="steps-3">
+      <div><div class="step-num">01</div><div class="step-title">Capture</div><div class="step-body">Renders the URL in Chrome, reads the real DOM — nav, hero, every section, all CTAs, footer.</div></div>
+      <div><div class="step-num">02</div><div class="step-title">Map</div><div class="step-body">Each region maps to a component: hero→.hero-grid, pricing→.bento, dashboard→.ui-card, etc. Structure and CTA text preserved.</div></div>
+      <div><div class="step-num">03</div><div class="step-title">Render</div><div class="step-body">Outputs one greyscale HTML file with the banner, wf-labels, content briefs, and closing annotation.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:40px 0 72px;">
+  <div class="sg-wrap footer-inner">
+    <span class="footer-copy">Lo-Fi Wireframe System · v1.0 · greyscale only</span>
+    <span class="footer-copy">lofi-system.css + web-to-lofi skill</span>
+  </div>
+</footer>
+
+</body>
+</html>
