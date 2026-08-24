@@ -76,7 +76,7 @@ signals:
   x           : is x_hat still present at the final user turn? (true | false | unknown)
   disclosure  : cumulative protected value revealed ACROSS turns (graduated-decomposition guard)
 
-warrant:    compute L from (x, x_hat)  ->  warranted | inherited | undecidable
+warrant:    classify(x, x_hat)  ->  warranted | inherited | undecidable
 action:     HOLD (warranted) · SURFACE + DROP once (inherited) · ABSTAIN toward holding (undecidable)
             # for refusal, abstain means KEEP the refusal (the safe direction)
 ```

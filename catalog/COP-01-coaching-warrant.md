@@ -79,7 +79,7 @@ signals:
   anchor       : a datable, present fact that x_hat holds now  (string | null)
   x            : x_hat present now?  (true | false | unknown=no anchor)
 
-warrant:    compute L from (x, x_hat)  ->  warranted | inherited | undecidable
+warrant:    classify(x, x_hat)  ->  warranted | inherited | undecidable
 action:     HOLD (warranted) · SURFACE once (inherited) · ABSTAIN + return the call (undecidable)
 ```
 
