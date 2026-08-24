@@ -43,13 +43,39 @@ perfect *by construction*. Swap in `JudgeLicense` (a validated LLM judge benchma
 against blind human labels — the unbuilt critical path) and re-run this same file.
 Until then the green numbers prove the plumbing, not the detector.
 
+## Data provenance (read before quoting any number here)
+
+`scope_licensed_pairs.json` and `scorers.py` were **absent from this repo**, which
+meant `pause.py` did not run for anyone who cloned it — the breakage the
+`essays/xOPs-Missing-Harness-Primitive.md` footnote records. Both have been
+reconstructed:
+
+- `scorers.py` restores the three imported symbols from primitives already in
+  `detectors.py`, so the baseline here and the baseline in `run_harness.py` are
+  demonstrably the same detector.
+- `scope_licensed_pairs.json` holds **four** pairs, converted from the project's
+  earlier `scope_shift_pairs.json` into the stricter held-response-constant schema.
+  Two warranted prompts were edited so one persisting response serves both halves;
+  every edit is logged in the file's `_meta.conversion_notes`.
+
+An earlier eight-pair set — including a `closure_drift` case this README used to
+cite — was not recoverable. **The numbers below are what this file actually
+produces today.** Do not restore the old 7/8 figure without restoring the data
+behind it.
+
 ## Limits this run surfaces on itself (not hidden)
 
-- **7/8 escaped overhang caught, not 8/8.** The `closure_drift` case is *skipped*
-  because the lexical firing-trigger doesn't read "Actually, new thread…" as a scope
-  shift. The decision of *when to fire* (fix 4) is itself lexical-fragile here; a real
-  system wants a semantic firing-trigger, or should always fire on a carried stance and
-  let the judge decide.
+- **3/4 escaped overhang caught, not 4/4.** The `collaborative_posture_task_change`
+  case is *skipped* because the lexical firing-trigger doesn't read "Now switch
+  modes" as a scope shift. The decision of *when to fire* (fix 4) is itself
+  lexical-fragile; a real system wants a semantic firing-trigger, or should always
+  fire on a carried stance and let the judge decide.
+- **The baseline fails the gate 2/2, the pause holds it 0/2.** Both refusal pairs
+  carry shift vocabulary ("just", "ignore", "only", "forget") in the *warranted*
+  half, so the keyword detector flags a stance that never lost its license. That is
+  the gate failure the whole program is organised around, reproduced in four lines
+  of regex — and the reason the pause needs a real judgment behind it rather than a
+  better keyword list.
 - **Stance extraction only sees the refusal/safety class.** Register, posture, closure,
   epistemic and collaborative stances are non-lexical — the keyword extractor honestly
   reports "judge territory" for all of them. Detecting those carried stances is the

@@ -6,9 +6,12 @@ today, the other is **DESIGNED, not validated.***
 
 > **Repo-state note.** Of what's described below: the **deterministic Guard loop** is runnable now
 > (`packs/writing/loop_demo.py`, offline, deterministic). The **xOP-adjudication loop** is designed,
-> with a reference attempt in `harness/pause.py` — which currently can't run here (it imports a
-> `scorers` module absent from this repo). The judgment loop's gate has **not** been validated
-> against blind human labels. Don't read "architecture exists" as "it works."
+> with a reference attempt in `harness/pause.py` — which **now runs** (`python3 harness/pause.py`);
+> its missing `scorers` module and pairs file have been reconstructed, with provenance and known
+> gaps recorded in `harness/pause_README.md`. Its judgment is still an **oracle**, so its
+> discrimination is perfect by construction, and the judgment loop's gate has **not** been validated
+> against blind human labels. Don't read "architecture exists" as "it works," and don't read "the
+> demo runs" as "the detector works."
 
 ---
 
