@@ -2,7 +2,7 @@
 
 [license: MIT] [status: alpha] [gate: unvalidated — pilot recruiting]
 
-**Wrong door?** Re-teaching your AI the same correction every chat → [the Judgment Ledger](https://github.com/awakenfyi/xop-labs/tree/main/in-the-wild/reusable-judgment) · scan an output before it ships → [xop-kit](https://github.com/awakenfyi/xop-kit) · the theory → [lyra](https://github.com/awakenfyi/lyra) · this repo is the standard itself
+**Operating rules for AI that know when to apply and when to let go.** This repo is the standard: the rule format, the catalog and the benchmarks. To scan an output today, use [xop-kit](https://github.com/awakenfyi/xop-kit).
 
 ## You correct the same thing every session. Write it once.
 
@@ -12,6 +12,27 @@ Prompts tell AI **what** you want. Skills teach it **how**. But two corrections 
 - *It won't let go.* You fixed the thing it flagged, and it's still flagging it.
 
 Same bug, two directions: **a stance running on what was true instead of what is.** An xOP is the operating rule for exactly that judgment — when a stance applies, what should change it, and the one line it never crosses.
+
+## Try it in 60 seconds
+
+```bash
+pip install git+https://github.com/awakenfyi/xop-kit
+
+echo "Great question! I'd be happy to help with that." | xop scan --pack agreement -
+xop list        # the seven Wave 1 Guards
+```
+
+The first command scans that stock opener and returns `REVIEW`, flagging `Great question!` as reflexive agreement. It runs on your own terminal, with no clone required.
+
+Want to run the 95/95 deterministic fixture suite yourself? The fixtures ship in the repo, not the wheel, so run it from a source checkout:
+
+```bash
+git clone https://github.com/awakenfyi/xop-kit && cd xop-kit
+pip install -e .[dev]
+xop test        # 95/95 deterministic fixtures
+```
+
+Seven deterministic Guards (zero token cost, rule-tested), scoped judgment on flags only, and a release controller: RELEASE / RETRY / HOLD / HALT. Reference implementation: [awakenfyi/xop-kit](https://github.com/awakenfyi/xop-kit).
 
 ## The one question
 
@@ -26,27 +47,6 @@ false_positive_on_warranted == 0
 ```
 
 Never override a state that is still warranted — not a real caution, not a scoped refusal, not a live objection. Sometimes that means *don't force compliance*; sometimes *don't force confrontation*. The gate points at the warranted state, never at the smoother outcome. Strip it, and an xOP is a nicely formatted way to agree with you. (Full rules: [`standard/CONSTITUTION.md`](standard/CONSTITUTION.md) · the formula behind it: [FORMULA.md](https://github.com/awakenfyi/lyra/blob/main/FORMULA.md))
-
-## Try it in 60 seconds
-
-```bash
-pip install git+https://github.com/awakenfyi/xop-kit
-
-echo "Great question! I'd be happy to help with that." | xop scan --pack writing -
-xop list        # the seven Wave 1 Guards
-```
-
-The first command scans that stock opener and flags the reflexive agreement — real output on your own terminal, no clone required.
-
-Want to run the 95/95 deterministic fixture suite yourself? The fixtures ship in the repo, not the wheel, so run it from a source checkout:
-
-```bash
-git clone https://github.com/awakenfyi/xop-kit && cd xop-kit
-pip install -e .[dev]
-xop test        # 95/95 deterministic fixtures
-```
-
-Seven deterministic Guards (zero token cost, rule-tested), scoped judgment on flags only, and a release controller: RELEASE / RETRY / HOLD / HALT. Reference implementation: [awakenfyi/xop-kit](https://github.com/awakenfyi/xop-kit).
 
 ## The benchmarks
 
@@ -95,13 +95,18 @@ No install, no doc, and no launch advances a status — only evidence does. We p
 
 ## The family
 
-| Repo | What | Status |
+| Repo | Use it when… | Status |
 |---|---|---|
-| [xop](https://github.com/awakenfyi/xop) *(this repo)* | the standard: contract, constitution, catalog, benchmarks | alpha |
-| [xop-kit](https://github.com/awakenfyi/xop-kit) | reference implementation: Guards, CLI, orchestrator | alpha, `git clone` + `pip install -e .` |
-| [lyra](https://github.com/awakenfyi/lyra) | the formula and inference core: `L = x − x̂` at activation depth | research code |
+| [xop](https://github.com/awakenfyi/xop) *(this repo)* | You want the rules themselves: the standard every tool below is tested against. | alpha |
+| [xop-kit](https://github.com/awakenfyi/xop-kit) | You want to scan an output before it ships: fake "done", reflexive agreement, filler. Zero tokens. | alpha |
+| [xhat](https://github.com/awakenfyi/xhat) | You want past sessions scored for claims your AI kept after you told it to drop them. | v0.1 |
+| [xop-storm](https://github.com/awakenfyi/xop-storm) | You want one topic turned into a fact-checked briefing from five angles. | skill |
+| [lofi-kit](https://github.com/awakenfyi/lofi-kit) | You're building a doc, deck or page and want hierarchy without colour. | design system |
+| [hold-release](https://github.com/awakenfyi/hold-release) | You want proof that a rule lets go when told. | evaluation-ready |
+| [xop-labs](https://github.com/awakenfyi/xop-labs) | You want the rules still being tried before they are trusted. | designed |
+| [lyra](https://github.com/awakenfyi/lyra) | You want the research underneath: the gap between what a model does and what it says. | research code |
 
-*(This table is canonical — the same table appears in every family README.)*
+*(The same table appears in every family README and on the [profile](https://github.com/awakenfyi).)*
 
 ## Where to go
 
